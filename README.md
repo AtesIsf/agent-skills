@@ -36,6 +36,16 @@ Skills are structured knowledge packages containing instructions, runbooks, or b
   - **Absolute Legitimacy**: Zero tolerance for faked test failures or uncontracted expectations. Every failure must be a genuine defect against specifications or docstrings.
   - **Independent Referee Audit & Automated Retry Loop**: Dispatches `reviewer` as Referee at the end of each run to audit legitimacy and blast radius. If disqualified, invalid files are reverted and the orchestrator automatically re-dispatches the chain with corrective feedback (up to 2 retries) before presenting the final certified findings.
 
+### `lean-proof`
+* **Description**: Methodology for writing Lean 4 proofs. Loaded when asked to prove something in Lean.
+* **Key Principles**:
+  - **One Step at a Time**: Write one tactic, check diagnostics (`done` shows unsolved goals), repeat. `by sorry` is fine for placeholders not being worked on.
+  - **Error Priority**: Fix syntax errors, then type errors, then unsolved goals / tactic failures, then linter warnings. Stop writing tactics after any error.
+  - **Hardest Case First**: Go straight to the target theorem and its hardest case; `sorry` helper lemmas and easy cases until the hard part works.
+  - **Proof Cleanup**: Once a proof works, combine redundant steps and cut it down to the minimal version.
+  - **Dependent Type Rewriting**: On "motive is not type correct", generalize the statement over the problematic term, prove it, then instantiate with `convert`.
+  - **Verification**: Never declare a proof complete while `sorry` or error diagnostics remain.
+
 ### `ogur`
 * **Description**: Lazy senior developer mode (adapted from the ponytail philosophy). Enforces minimal complete changes, strict YAGNI ("the best code is the code never written"), and transparent reporting of what was skipped or unverified.
 * **Credits**: Adapted from the popular open-source repository [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert (licensed under MIT).
