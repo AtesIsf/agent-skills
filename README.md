@@ -38,6 +38,7 @@ Skills are structured knowledge packages containing instructions, runbooks, or b
 
 ### `lean-proof`
 * **Description**: Methodology for writing Lean 4 proofs. Loaded when asked to prove something in Lean.
+* **Credits**: Adapted from the official repository [leanprover/skills](https://github.com/leanprover/skills) by the Lean FRO (licensed under Apache-2.0).
 * **Key Principles**:
   - **One Step at a Time**: Write one tactic, check diagnostics (`done` shows unsolved goals), repeat. `by sorry` is fine for placeholders not being worked on.
   - **Error Priority**: Fix syntax errors, then type errors, then unsolved goals / tactic failures, then linter warnings. Stop writing tactics after any error.
@@ -99,3 +100,4 @@ Directory symlinks mean edits take effect immediately; re-run only when adding a
 This repository is licensed under the [MIT License](LICENSE).
 Credit for the `brainstorming` skill belongs to [obra/superpowers](https://github.com/obra/superpowers) by Jesse Vincent.
 Credit for the `ogur` (adapted from ponytail) skill belongs to [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail).
+Credit for the `lean-proof` skill belongs to [leanprover/skills](https://github.com/leanprover/skills).

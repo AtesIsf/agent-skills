@@ -5,6 +5,9 @@ description: Use when asked to prove something in Lean. Covers one-step-at-a-tim
 
 # Lean Proof Methodology
 
+> **Credit**: Based on [leanprover/skills](https://github.com/leanprover/skills)
+> by the Lean FRO (Apache License 2.0).
+
 These are non-negotiable constraints for writing Lean proofs correctly.
 
 ## One Step at a Time
