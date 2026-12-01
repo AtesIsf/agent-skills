@@ -18,14 +18,6 @@ Skills are structured knowledge packages containing instructions, runbooks, or b
   - **Design Documentation**: Records the finalized design in `/tmp/brainstorming-<topic>-design.md` (or `/tmp/plans/YYYY-MM-DD-<topic>-design.md`) to avoid repo clutter. Follows strict git safety: prompts the user before copying or committing the plan into the repository.
 * **Credits**: Adapted from the open-source repository [obra/superpowers](https://github.com/obra/superpowers) by Jesse Vincent (licensed under MIT).
 
-### `delta-checker`
-* **Description**: Audits uncommitted workspace changes (staged and unstaged git diffs) using the "ogur" lazy senior developer persona. Dispatches the isolated `reviewer` subagent to keep large diffs out of the main session context.
-* **Checks**:
-  - **Typos**: Misspelled identifiers, string keys, and parameters.
-  - **Wrong Variable Usage**: Copy-paste slips (e.g., using `width` instead of `height`, loop index confusion, swapped arguments).
-  - **Apparent Logic Bugs**: Inverted conditions, missing returns/awaits, off-by-one errors, unchecked nulls (evaluated statically without running code).
-* **Output**: A direct list of issues caught, succinct drop-in fixes, and a 1–2 line disclosure of what was skipped and risks.
-
 ### `garv`
 * **Description**: Adversarial test writer and bug hunter. Runs the saved `garv` workflow: a 4-stage subagent pipeline (`scout` -> `planner` -> `worker` -> `reviewer` as referee) with an automated disqualification retry loop to write clean, minimalist tests exclusively within test directories using the `ogur` philosophy to expose real bugs, regressions, edge-case crashes, and security vulnerabilities without polluting conversation context.
 * **Key Features**:
