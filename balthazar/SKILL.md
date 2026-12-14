@@ -1,5 +1,5 @@
 ---
-name: brainstorming
+name: balthazar
 description: >-
   Turn ideas into fully formed designs and specs through natural collaborative dialogue.
   Use before any creative work—creating features, building components, adding functionality,
@@ -7,7 +7,7 @@ description: >-
 license: MIT
 ---
 
-# Brainstorming Ideas Into Designs
+# Balthazar — Ideas Into Designs
 
 > **Credit**: Based on [obra/superpowers](https://github.com/obra/superpowers) by Jesse Vincent (MIT License).
 
@@ -41,14 +41,14 @@ Start by understanding the current project context, then ask questions one at a 
 ## After the Design
 
 ### Documentation
-- Write the validated design to a temporary file in `/tmp/` to avoid cluttering the repository/filesystem: `/tmp/brainstorming-<topic>-design.md` (or `/tmp/plans/YYYY-MM-DD-<topic>-design.md`).
+- Write the validated design to a temporary file in `/tmp/` to avoid cluttering the repository/filesystem: `/tmp/balthazar-<topic>-design.md` (or `/tmp/plans/YYYY-MM-DD-<topic>-design.md`).
 - **Git Safety**: Do NOT add or commit files to git unless the user explicitly requests moving the design document into the repository (e.g. `docs/plans/`) and committing it. Never run git staging or commit commands without explicit permission.
 
 ### Implementation (if continuing)
 - Ask: "Ready to set up for implementation?"
 - Offer the next step:
-  - Planning only: `/scout-and-plan <task>` (scout -> planner workflow)
-  - Full implementation: `/implement <task>` (worker -> reviewer -> worker workflow)
+  - Planning only: write a detailed implementation plan, no code
+  - Full implementation: implement the design, then review the diff
   - Adversarial test-driven verification: `/garv <target>`
 - If proceeding in this session: create detailed implementation plan (using isolated git worktrees if preferred)
 
