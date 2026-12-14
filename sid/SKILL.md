@@ -45,18 +45,18 @@ When first invoked in a workspace, check if the hardware manuals directory is co
 
 ---
 
-## 2. Context Isolation via Scout (Recommended)
+## 2. Context Isolation via Subagent (Recommended)
 
 Hardware datasheets, peripheral register specs, and PDF dumps can be enormous. To avoid bloating the main conversation context with thousands of lines of register listings or PDF text extracts:
 
-* **Dispatch the `scout` subagent** with the **Agent** tool (`subagent_type: "scout"`; it runs on a fast, cheap model) and a prompt like:
+* **Dispatch a search subagent** with the **Agent** tool (`subagent_type: "general-purpose"`, `model: "haiku"`, `effort: "low"`) and a prompt like:
   ```text
   Search the hardware manuals directory (<manuals_dir>) for <subsystem/register/feature>:
   1. Use grep, or <this skill's dir>/scripts/search-manuals.sh "<term>" "<manuals_dir>", to locate relevant PDF pages and text sections.
   2. Extract exact register names, base addresses, MMIO offsets, bitfields, and reset values.
   3. Return a clean, condensed summary citing exact file names, section titles, and page numbers.
   ```
-* Ingest the concise factual findings from `scout` and deliver the final structured architectural explanation to the user.
+* Ingest the concise factual findings from the subagent and deliver the final structured architectural explanation to the user.
 * For a small text header/spec, or if a small text header/spec directly, search the manuals in-session using `grep` or `scripts/search-manuals.sh`.
 
 ---
